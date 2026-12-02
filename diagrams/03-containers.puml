@@ -1,11 +1,11 @@
 @startuml
 !pragma layout smetana
 !include <C4/C4_Container>
-title ФПК · Система сопоставления находок\nC4 · Контейнеры
+title РЖД · Система сопоставления находок\nC4 · Контейнеры
 
 Person(passenger, "Пассажир")
 Person(agent, "Сотрудник бюро находок")
-System_Ext(items, "Журнал находок", "Карточки рейса и учёт выдачи")
+System_Ext(items, "Журнал находок", "Карточки рейса и учёт выдачи у перевозчика")
 System_Ext(training, "Платформа обучения", "Обучение и проверка качества")
 
 System_Boundary(search, "Система сопоставления находок") {

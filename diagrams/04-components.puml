@@ -1,7 +1,7 @@
 @startuml
 !pragma layout smetana
 !include <C4/C4_Component>
-title ФПК · ML-сервис сопоставления\nC4 · Компоненты
+title РЖД · ML-сервис сопоставления\nC4 · Компоненты
 
 Container_Boundary(ml, "ML-сервис сопоставления") {
   Component(api, "Обработчик запроса", "FastAPI", "Вход из Сервиса заявок: описание пропажи,\nвагон и карточки одного рейса")

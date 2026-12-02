@@ -1,17 +1,17 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_Search" targetNamespace="urn:fpc:lost-and-found">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_Search" targetNamespace="urn:rzd:lost-and-found">
   <bpmn:message id="Msg_Request" name="Заявка на поиск" />
   <bpmn:message id="Msg_Result" name="Результат поиска" />
   <bpmn:error id="CallError" name="Сбой ML-сервиса или тайм-аут" errorCode="ML_UNAVAILABLE" />
-  <bpmn:collaboration id="Collaboration" name="ФПК · Поиск забытой вещи по заявке пассажира">
+  <bpmn:collaboration id="Collaboration" name="РЖД · Поиск забытой вещи по заявке пассажира">
     <bpmn:participant id="Passenger" name="Пассажир" />
-    <bpmn:participant id="FPC" name="Федеральная пассажирская компания" processRef="Search" />
+    <bpmn:participant id="RZD" name="Сервис поиска вещей РЖД" processRef="Search" />
     <bpmn:messageFlow id="Flow_Request" name="Заявка" sourceRef="Passenger" targetRef="Start" />
     <bpmn:messageFlow id="Flow_Question" name="Фото или вопрос" sourceRef="Review" targetRef="Passenger" />
     <bpmn:messageFlow id="Flow_Details" name="Уточнение примет" sourceRef="Passenger" targetRef="Review" />
     <bpmn:messageFlow id="Flow_Result" name="Место получения или итог поиска" sourceRef="Notify" targetRef="Passenger" />
   </bpmn:collaboration>
-  <bpmn:process id="Search" name="ФПК · Поиск забытой вещи по заявке пассажира" isExecutable="false">
+  <bpmn:process id="Search" name="РЖД · Поиск забытой вещи по заявке пассажира" isExecutable="false">
     <bpmn:laneSet id="Lanes">
       <bpmn:lane id="Agent" name="Сотрудник бюро находок">
         <bpmn:flowNodeRef>Review</bpmn:flowNodeRef>
@@ -113,15 +113,15 @@
     <bpmn:sequenceFlow id="NotCollected" sourceRef="Expiry" targetRef="Record" />
     <bpmn:sequenceFlow id="Finish" sourceRef="Record" targetRef="End" />
     <bpmn:textAnnotation id="Title">
-      <bpmn:text>ФПК · Поиск забытой вещи по заявке пассажира</bpmn:text>
+      <bpmn:text>РЖД · Поиск забытой вещи по заявке пассажира</bpmn:text>
     </bpmn:textAnnotation>
   </bpmn:process>
-  <bpmndi:BPMNDiagram id="Diagram" name="ФПК · Поиск забытой вещи по заявке пассажира">
+  <bpmndi:BPMNDiagram id="Diagram" name="РЖД · Поиск забытой вещи по заявке пассажира">
     <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
       <bpmndi:BPMNShape id="DI_Passenger" bpmnElement="Passenger" isHorizontal="true">
         <dc:Bounds x="45" y="78" width="1920" height="53" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="DI_FPC" bpmnElement="FPC" isHorizontal="true">
+      <bpmndi:BPMNShape id="DI_RZD" bpmnElement="RZD" isHorizontal="true">
         <dc:Bounds x="45" y="201" width="1920" height="584" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="DI_Agent" bpmnElement="Agent" isHorizontal="true">
