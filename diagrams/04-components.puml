@@ -1,0 +1,19 @@
+@startuml
+!pragma layout smetana
+!include <C4/C4_Component>
+title ФПК · ML-сервис сопоставления\nC4 · Компоненты
+
+Container_Boundary(ml, "ML-сервис сопоставления") {
+  Component(api, "Обработчик запроса", "FastAPI", "Вход из Сервиса заявок: описание пропажи,\nвагон и карточки одного рейса")
+  Component(features, "Подготовка признаков", "Sentence Transformers", "Сходство текстов, совпадение вагонов,\nпризнак неизвестного вагона")
+  Component(version, "Загрузчик версии", "MLflow Client", "Выбирает комплект champion из Реестра моделей\nи фиксирует версию на запрос")
+  Component(scorer, "Ранжирование", "scikit-learn", "Считает оценку каждой пары,\nсортирует карточки по убыванию")
+  Component(reply, "Формирование ответа", "Pydantic", "Возвращает в Сервис заявок до трёх ID,\nбаллы и версию для развилки после B2")
+}
+
+Rel_D(api, features, "Передаёт описания и вагоны")
+Rel_D(version, features, "Передаёт текстовый энкодер")
+Rel_D(features, scorer, "Передаёт ID и векторы признаков пар")
+Rel_D(version, scorer, "Передаёт коэффициенты модели и версию")
+Rel_D(scorer, reply, "Передаёт упорядоченные ID, оценки и версию")
+@enduml
