@@ -11,7 +11,7 @@ System_Boundary(search, "Система сопоставления находо�
   Container(app, "Сервис заявок", "FastAPI", "Форма пассажира, рабочее место сотрудника,\nвыбор ветки и учёт исхода")
   Container(ml, "ML-сервис сопоставления", "FastAPI · Sentence Transformers · scikit-learn", "Оценивает пары «заявка — находка»")
   ContainerDb(db, "База заявок", "PostgreSQL", "Заявки, снимки карточек, оценки,\nверсии модели и исходы проверки")
-  Container(training, "Задача обучения", "Python · scikit-learn", "По расписанию обучает модель\nи проверяет качество по Recall@3")
+  Container(training, "Задача обучения", "Python · scikit-learn", "По расписанию обучает модель\nи проверяет её качество")
   ContainerDb(registry, "Реестр моделей", "MLflow", "Хранит версии и артефакты\nдопущенных к работе моделей")
 }
 
